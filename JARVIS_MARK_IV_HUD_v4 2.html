@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111722"><title>JARVIS MARK IV — HUD Reference Layout</title>
+<style>
+:root{--r:#f04461;--r2:#a91e3a;--w:#edf7ff;--c:#9de5fa;--mut:#a9bacb;--line:rgba(231,244,255,.72)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#242b36;color:var(--w);font-family:Arial,Helvetica,sans-serif}
+body{background:radial-gradient(ellipse at 48% 45%,#66717d 0,#343d49 42%,#141a25 100%)}
+.hud{position:fixed;inset:0;overflow:hidden;text-shadow:0 0 7px rgba(221,242,255,.45);pointer-events:none}
+.mono{font-family:Consolas,monospace;letter-spacing:.08em}
+.top-left{position:absolute;left:3.1%;top:1.8%;font:clamp(8px,.75vw,12px) monospace;color:#ff8da0}
+.top-left small{display:block;color:#d8e6ef;margin-top:4px;font-size:.78em}
+.top-right{position:absolute;right:3%;top:1.7%;text-align:right;font:clamp(8px,.7vw,11px) monospace;color:#ff8196}
+.vscale{position:absolute;left:3.2%;top:8%;height:85%;width:5.8%;border-left:2px solid var(--r);color:#ff7189;font:clamp(8px,.7vw,11px) monospace}
+.vscale:before{content:"";position:absolute;left:10px;top:0;bottom:0;width:1px;background:repeating-linear-gradient(to bottom,var(--r) 0 2px,transparent 2px 28px)}
+.vscale .n{position:absolute;left:18px;white-space:nowrap}.vscale .n:nth-child(1){top:3%}.vscale .n:nth-child(2){top:19%}.vscale .n:nth-child(3){top:37%}.vscale .n:nth-child(4){top:57%}.vscale .n:nth-child(5){top:77%}
+.vscale .value{position:absolute;left:-9px;top:67%;border:1px solid var(--r);padding:5px 10px;background:rgba(23,29,41,.65);color:white}
+.mainring{position:absolute;left:22.5%;top:27%;width:min(16vw,265px);min-width:145px;aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,70,98,.88);background:radial-gradient(circle,rgba(226,248,255,.95) 0 29%,rgba(144,210,233,.48) 30% 39%,rgba(255,255,255,.14) 40% 48%,rgba(255,55,86,.16) 49% 64%,rgba(255,255,255,.05) 65% 100%);box-shadow:0 0 0 7px rgba(255,61,91,.15),0 0 0 16px rgba(225,239,255,.12),inset 0 0 24px rgba(255,75,100,.3),0 0 35px rgba(255,50,80,.2)}
+.mainring:before,.mainring:after{content:"";position:absolute;border-radius:50%;inset:8%;border:1px solid rgba(244,250,255,.65)}
+.mainring:after{inset:24%;border:2px solid rgba(192,236,250,.9);box-shadow:inset 0 0 16px rgba(191,237,255,.5)}
+.ring-sweep{position:absolute;inset:-4%;border-radius:50%;border:4px solid transparent;border-top-color:#ff4565;border-left-color:rgba(255,64,94,.55);animation:spin 10s linear infinite}
+.scan-core{position:absolute;inset:42%;border-radius:50%;background:rgba(244,251,255,.85);box-shadow:0 0 22px 9px rgba(201,240,255,.6)}
+.ring-cross{position:absolute;inset:0;border-radius:50%;background:linear-gradient(90deg,transparent 49.8%,rgba(255,255,255,.4) 50%,transparent 50.3%),linear-gradient(0deg,transparent 49.8%,rgba(255,255,255,.4) 50%,transparent 50.3%)}
+.connector{position:absolute;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.85),transparent);transform-origin:left center}
+.con1{left:37%;top:28%;width:7%}.con2{left:37%;top:58%;width:8%}
+.mid-reticle{position:absolute;left:47.5%;top:37%;width:28px;height:28px;border:1px solid rgba(255,153,170,.9);transform:translate(-50%,-50%) rotate(45deg)}
+.mid-reticle:before,.mid-reticle:after{content:"";position:absolute;background:#ff91a5}.mid-reticle:before{height:1px;width:43px;left:-8px;top:50%}.mid-reticle:after{width:1px;height:43px;top:-8px;left:50%}
+.horizon{position:absolute;left:36%;right:22%;top:48%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),rgba(255,255,255,.75),transparent);box-shadow:0 0 8px rgba(255,255,255,.5)}
+.heading{position:absolute;left:49%;top:53%;font:clamp(8px,.7vw,11px) monospace;color:#e8f5ff;text-align:center}
+.top-scan{position:absolute;left:41%;top:12%;width:20%;height:16%;color:#ff9aaa;text-align:center;font:clamp(8px,.7vw,11px) monospace}
+.top-scan .outline{height:48%;margin:5px auto 4px;width:76%;border:1px solid rgba(235,247,255,.72);border-radius:50% 45% 40% 45%;transform:skewX(-18deg);position:relative}
+.top-scan .outline:after{content:"";position:absolute;right:-8%;top:25%;width:14%;height:50%;border:1px solid rgba(235,247,255,.7);transform:skewX(-20deg)}
+.top-scan small{display:block;color:#d9e6f0;font-size:.7em}
+.callout{position:absolute;left:41.8%;top:28%;font:clamp(8px,.72vw,11px) monospace;color:#ff9aaa}
+.callout small{display:block;color:#e6f0f7;font-size:.68em}
+.right-panel{position:absolute;right:-1.5%;top:17%;width:27%;height:56%;border:1px solid rgba(226,242,255,.68);border-radius:48% 0 0 48%;background:linear-gradient(100deg,rgba(16,25,39,.12),rgba(16,24,36,.38));clip-path:polygon(24% 0,100% 0,100% 100%,8% 100%,0 48%);padding:4% 4% 3% 16%}
+.right-title{position:absolute;left:16%;top:5%;font:clamp(8px,.72vw,11px) monospace;letter-spacing:.2em;transform:rotate(-68deg);transform-origin:left top;color:#e7f4fb;white-space:nowrap}
+.suit{position:absolute;left:36%;top:26%;width:25%;height:48%;border:1px solid rgba(255,144,165,.85);background:linear-gradient(180deg,rgba(255,83,112,.18),rgba(160,218,238,.1));clip-path:polygon(35% 0,65% 0,78% 13%,100% 28%,84% 55%,80% 100%,20% 100%,16% 55%,0 28%,22% 13%)}
+.suit:before{content:"";position:absolute;left:37%;top:24%;width:26%;aspect-ratio:1;border:2px solid #ff8ba0;border-radius:50%;box-shadow:0 0 10px #ff4767}
+.suit:after{content:"";position:absolute;left:25%;right:25%;top:48%;height:1px;background:#ff879d;box-shadow:0 13px #ff879d,0 26px #ff879d}
+.gauges{position:absolute;right:7%;top:28%;width:26%;display:grid;gap:9px}
+.gauges i{height:4px;background:linear-gradient(90deg,#ff536f 72%,rgba(230,244,255,.28) 72%);box-shadow:0 0 5px rgba(255,64,94,.45)}
+.gauges i:nth-child(2){background:linear-gradient(90deg,#d9f5ff 83%,rgba(230,244,255,.25) 83%)}
+.gauges i:nth-child(3){background:linear-gradient(90deg,#ff536f 51%,rgba(230,244,255,.25) 51%)}
+.gauge-labels{position:absolute;right:6%;top:45%;width:34%;font:clamp(6px,.55vw,9px)/2 monospace;color:#dbeaf2}
+.reactor{position:absolute;right:-7%;top:21%;width:44%;aspect-ratio:1;border:2px solid rgba(238,248,255,.65);border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.35) 0 2deg,transparent 2deg 12deg);box-shadow:0 0 0 8px rgba(255,255,255,.08),inset 0 0 20px rgba(255,255,255,.12)}
+.reactor:after{content:"";position:absolute;inset:34%;border:2px solid #ff8299;border-radius:50%;box-shadow:0 0 14px #ff4c6c}
+.lower-left{position:absolute;left:11%;bottom:6%;width:19%;display:grid;gap:10px}
+.metric{font:clamp(7px,.62vw,10px) monospace;color:#e6f2fa;display:grid;grid-template-columns:1fr 45px;gap:6px;align-items:center}
+.metric .bar{grid-column:1/3;height:3px;background:linear-gradient(90deg,#ff526f 70%,rgba(255,255,255,.25) 70%)}
+.metric b{font-weight:400;color:#ff9aaa;text-align:right}
+.lower-center{position:absolute;left:43%;top:67%;width:13%;font:clamp(7px,.62vw,10px) monospace;color:#ff9aaa;text-align:center}
+.lower-center .pulse{width:42px;height:42px;border:2px solid rgba(255,94,122,.7);border-radius:50%;margin:8px auto;background:radial-gradient(circle,rgba(210,244,255,.45),rgba(255,65,94,.15));box-shadow:0 0 15px rgba(255,65,94,.35);animation:pulse 2s infinite}
+.bottom-cards{position:absolute;left:23%;bottom:2%;width:22%;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.mini{border:1px solid rgba(232,243,255,.55);padding:4px 6px;background:rgba(17,25,38,.22);font:clamp(6px,.55vw,9px) monospace;color:#dbeaf2}
+.mini b{color:#ff8197;float:right;font-weight:400}
+.icons{position:absolute;right:8%;bottom:5%;display:flex;gap:clamp(8px,2vw,22px)}
+.icons span{width:clamp(24px,3vw,40px);aspect-ratio:1;border:1px solid rgba(237,248,255,.8);border-radius:50%;display:grid;place-items:center;color:#ff8fa4;font-size:clamp(12px,1.4vw,19px);box-shadow:0 0 9px rgba(210,240,255,.35)}
+.footer{position:absolute;bottom:1.5%;left:0;right:0;text-align:center;font:clamp(7px,.6vw,10px) monospace;letter-spacing:.2em;color:#ff9aaa}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.12);opacity:.7}}
+.launch{position:fixed;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,90vw);padding:22px;background:rgba(8,13,23,.96);border:1px solid rgba(255,95,122,.8);text-align:center;box-shadow:0 0 35px rgba(255,48,85,.2)}
+.launch h1{font-size:20px;font-weight:400;letter-spacing:.3em;margin:0 0 9px}.launch p,.hint{font:11px/1.7 monospace;color:#c4d2df}
+button{padding:12px 14px;margin:5px;border:1px solid #ff627c;color:#fff;background:rgba(113,24,47,.45);cursor:pointer;letter-spacing:.1em}
+button:disabled{opacity:.45}.hidden{display:none!important}.notice{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);z-index:4;background:rgba(5,9,15,.65);padding:7px 10px;font:9px monospace;color:#d9e8f1}
+.xr-active{background:transparent!important}
+@media(max-width:700px){.mainring{left:19%;width:24vw}.right-panel{right:-9%;width:37%}.lower-left{left:8%;width:23%}.bottom-cards{left:25%;width:25%}.vscale{left:2%}.top-scan{left:40%;width:24%}}
+</style></head>
+<body>
+<div class="hud">
+ <div class="top-left">TAS <b>100</b><small>MARK IV // J.A.R.V.I.S.</small></div><div class="top-right">SUIT LINK: ACTIVE<br>ENVIRONMENTAL DISPLAY • ONLINE</div>
+ <div class="vscale"><span class="n">H1</span><span class="n">100</span><span class="n">200</span><span class="n">300</span><span class="n">400</span><span class="value">38</span></div>
+ <div class="mainring"><div class="ring-sweep"></div><div class="ring-cross"></div><div class="scan-core"></div></div>
+ <div class="connector con1"></div><div class="connector con2"></div>
+ <div class="top-scan">SUIT SCAN / LIVE<div class="outline"></div><small>SPATIAL SENSOR ARRAY</small></div>
+ <div class="callout">ENVIRONMENTAL ANALYSIS<small>OBJECT TRACKING • STANDBY</small></div>
+ <div class="mid-reticle"></div><div class="horizon"></div><div class="heading">HEADING<br>165°</div>
+ <div class="right-panel"><div class="right-title">SUIT DIAGNOSTICS</div><div class="suit"></div><div class="gauges"><i></i><i></i><i></i></div><div class="gauge-labels">REACTOR 98%<br>STRUCTURE 100%<br>LIFE SUPPORT ON<br>CORE STABLE</div><div class="reactor"></div></div>
+ <div class="lower-left"><div class="metric"><span>POWER SYSTEM</span><b>98%</b><div class="bar"></div></div><div class="metric"><span>VITAL SUPPORT</span><b>ACTIVE</b><div class="bar"></div></div><div class="metric"><span>SENSOR ARRAY</span><b>READY</b><div class="bar"></div></div><div class="metric"><span>NETWORK LINK</span><b>92%</b><div class="bar"></div></div></div>
+ <div class="lower-center">SPATIAL ANCHOR<div class="pulse"></div>LOCK STATUS: READY</div>
+ <div class="bottom-cards"><div class="mini">SYSTEM CHECK <b>OK</b></div><div class="mini">CORE STATUS <b>98%</b></div><div class="mini">SENSOR MODE <b>LIVE</b></div><div class="mini">LINK STATUS <b>ON</b></div></div>
+ <div class="icons"><span>⌖</span><span>◉</span><span>⌁</span><span>◎</span></div><div class="footer">MARK IV // ALL SYSTEMS NOMINAL // J.A.R.V.I.S.</div>
+</div>
+<div class="launch" id="launch"><h1>J.A.R.V.I.S.</h1><p>MARK IV — HUD REFERENCE LAYOUT<br>RED / WHITE • TRANSPARENT DISPLAY</p><button id="ar" disabled>ACTIVATE PASSTHROUGH HUD</button><button id="preview">2D PREVIEW</button><div class="hint" id="status">Checking WebXR support…</div></div>
+<div class="notice" id="notice">Valores demonstrativos; não representam sensores reais.</div>
+<script>
+const ar=document.querySelector('#ar'),status=document.querySelector('#status'),launch=document.querySelector('#launch'),notice=document.querySelector('#notice');
+(async()=>{if(!navigator.xr){status.textContent='WebXR indisponível neste navegador. Teste no Meta Quest Browser.';return}try{let ok=await navigator.xr.isSessionSupported('immersive-ar');ar.disabled=!ok;status.textContent=ok?'WebXR immersive-ar disponível.':'immersive-ar não foi confirmado neste navegador.'}catch(e){status.textContent='Não foi possível verificar WebXR.'}})();
+ar.onclick=async()=>{try{let s=await navigator.xr.requestSession('immersive-ar',{optionalFeatures:['local-floor','dom-overlay'],domOverlay:{root:document.body}});document.body.classList.add('xr-active');launch.classList.add('hidden');notice.textContent='HUD sobre Passthrough — se suportado e autorizado pelo navegador.';s.addEventListener('end',()=>{document.body.classList.remove('xr-active');launch.classList.remove('hidden')})}catch(e){status.textContent='Falha ao iniciar: '+e.message}};
+document.querySelector('#preview').onclick=()=>{launch.classList.add('hidden');notice.textContent='Pré-visualização 2D. Para Passthrough, use o Meta Quest Browser em HTTPS.'};
+</script></body></html>
